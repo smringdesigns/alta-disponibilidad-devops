@@ -1,0 +1,23 @@
+services:
+  web1:
+    image: nginx
+    container_name: web1
+    restart: always
+    volumes:
+      - ./nginx1/index.html:/usr/share/nginx/html/index.html
+
+  web2:
+    image: nginx
+    container_name: web2
+    restart: always
+    volumes:
+      - ./nginx2/index.html:/usr/share/nginx/html/index.html
+
+  balanceador:
+    image: haproxy
+    container_name: balanceador
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg
